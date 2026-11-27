@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskEasy — Mi Tablero</title>
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute(
+          "data-theme",
+          localStorage.getItem("taskeasy_theme") === "dark" ? "dark" : "light"
+        );
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="app-body">
+  <header class="app-header">
+    <a class="brand" href="/index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 12.5l4.5 4.5L19 7.2" fill="none" stroke="currentColor" stroke-width="3.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">TaskEasy</span>
+    </a>
+
+    <nav class="app-nav" aria-label="Secciones">
+      <a class="nav-link is-active" href="#vista-tareas" data-vista="vista-tareas"
+         aria-current="page">Mis tareas</a>
+      <a class="nav-link" href="#vista-proyectos" data-vista="vista-proyectos">Proyectos</a>
+      <a class="nav-link" href="#vista-equipo" data-vista="vista-equipo">Equipo</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="tema-toggle" data-tema-toggle aria-pressed="false"
+              aria-label="Cambiar a modo oscuro" title="Modo oscuro">
+        <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"
+                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="ico-luna" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"
+                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button type="button" id="btn-ia" class="nav-ia">
+        <svg class="nav-ia-spark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 2.2l1.85 5.15L18 9.2l-5.15 1.85L11 16.2 9.15 11.05 4 9.2l5.15-1.85z"
+                fill="#FFFFFF"/>
+        </svg>
+        Ayuda IA
+      </button>
+      <button type="button" id="btn-salir" class="btn-salir">Salir</button>
+      <button type="button" id="btn-perfil" class="nav-perfil" title="Mi perfil">
+        <span class="nav-perfil-avatar" id="perfil-iniciales">?</span>
+        <span class="nav-perfil-nombre" id="perfil-nombre-header">Mi perfil</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================= MIS TAREAS ======================= -->
+    <section class="vista" id="vista-tareas">
+      <div class="page-head">
+        <div>
+          <h1>Mis tareas</h1>
+          <p class="page-sub">Organiza tu día con ayuda de la IA</p>
+        </div>
+        <p class="page-date" id="fecha-hoy">Hoy</p>
+      </div>
+
+      <section class="resumen" aria-label="Resumen">
+        <article class="card card-total">
+          <span class="card-icon icon-azul">
+            <img src="/imagenes/totaldetareas.png" alt="">
+          </span>
+          <div class="card-body">
+            <p class="card-label">Total</p>
+            <p class="card-value" id="res-total">0</p>
+          </div>
+        </article>
+        <article class="card card-pendiente">
+          <span class="card-icon icon-ambar">
+            <img src="/imagenes/pendientes.png" alt="">
+          </span>
+          <div class="card-body">
+            <p class="card-label">Pendientes</p>
+            <p class="card-value" id="res-pendiente">0</p>
+          </div>
+        </article>
+        <article class="card card-proceso">
+          <span class="card-icon icon-cian">
+            <img src="/imagenes/enproceso.png" alt="">
+          </span>
+          <div class="card-body">
+            <p class="card-label">En proceso</p>
+            <p class="card-value" id="res-en_proceso">0</p>
+          </div>
+        </article>
+        <article class="card card-completada">
+          <span class="card-icon icon-verde">
+            <img src="/imagenes/completado.png" alt="">
+          </span>
+          <div class="card-body">
+            <p class="card-label">Completadas</p>
+            <p class="card-value" id="res-completada">0</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="toolbar" aria-label="Filtros">
+        <div class="filtros">
+          <select id="filtro-estado" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+          </select>
+          <select id="filtro-prioridad" aria-label="Filtrar por prioridad">
+            <option value="">Todas las prioridades</option>
+          </select>
+          <select id="filtro-categoria" aria-label="Filtrar por categoría">
+            <option value="">Todas las categorías</option>
+          </select>
+          <label class="check">
+            <input type="checkbox" id="filtro-vencidas"> Solo vencidas
+          </label>
+          <button type="button" id="btn-limpiar" class="btn btn-ghost">Limpiar</button>
+        </div>
+        <button type="button" id="btn-nueva" class="btn btn-primary">+ Nueva tarea</button>
+      </section>
+
+      <section id="tareas" aria-label="Lista de tareas">
+        <ul id="lista" class="task-list"></ul>
+        <p id="lista-vacia" class="empty" hidden>No hay tareas que coincidan con los filtros.</p>
+        <p id="lista-cargando" class="empty">Cargando tareas…</p>
+      </section>
+    </section>
+
+    <!-- ======================= PROYECTOS ======================= -->
+    <section class="vista" id="vista-proyectos" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Proyectos</h1>
+          <p class="page-sub">Agrupa tus tareas y sigue el avance de cada proyecto</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-nuevo-proyecto">+ Nuevo proyecto</button>
+      </div>
+
+      <section class="stats-mini" aria-label="Resumen de proyectos">
+        <article class="stat-mini stat-total">
+          <p class="card-label">Proyectos</p>
+          <p class="card-value" id="proy-total">0</p>
+        </article>
+        <article class="stat-mini stat-pendiente">
+          <p class="card-label">Tareas totales</p>
+          <p class="card-value" id="proy-tareas">0</p>
+        </article>
+        <article class="stat-mini stat-completada">
+          <p class="card-label">Completadas</p>
+          <p class="card-value" id="proy-completadas">0</p>
+        </article>
+        <article class="stat-mini stat-proceso">
+          <p class="card-label">Avance global</p>
+          <p class="card-value" id="proy-avance">0</p>
+        </article>
+      </section>
+
+      <section class="toolbar" aria-label="Filtros de proyectos">
+        <div class="filtros">
+          <span class="search-demo">
+            <img src="/imagenes/busquedalupa.png" alt="">
+            <input type="text" placeholder="Buscar proyecto" aria-label="Buscar proyecto (demostración)">
+          </span>
+          <select aria-label="Filtrar proyectos por estado">
+            <option>Todos los estados</option>
+          </select>
+          <select aria-label="Ordenar proyectos">
+            <option>Más recientes</option>
+          </select>
+        </div>
+      </section>
+
+      <section aria-label="Lista de proyectos">
+        <div id="lista-proyectos" class="grid-proyectos"></div>
+        <p id="proyectos-cargando" class="empty">Cargando proyectos…</p>
+      </section>
+    </section>
+
+    <!-- ======================= EQUIPO ======================= -->
+    <section class="vista" id="vista-equipo" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Equipo</h1>
+          <p class="page-sub">Gestiona miembros, roles y carga de trabajo</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-anadir-miembro">+ Añadir miembro</button>
+      </div>
+
+      <section aria-label="Miembros del equipo">
+        <div id="lista-equipo" class="grid-miembros"></div>
+        <p id="equipo-cargando" class="empty">Cargando equipo…</p>
+      </section>
+
+      <section class="panel-card roles-card">
+        <header class="panel-head">
+          <h2>Roles y permisos</h2>
+          <span class="link-suave">Referencia</span>
+        </header>
+        <div class="roles">
+          <article class="rol-item">
+            <span class="punto punto-teal"></span>
+            <div>
+              <h3>Administrador</h3>
+              <p>Acceso total: miembros, proyectos y ajustes</p>
+            </div>
+          </article>
+          <article class="rol-item">
+            <span class="punto punto-morado"></span>
+            <div>
+              <h3>Editor</h3>
+              <p>Crea, edita y completa tareas y proyectos</p>
+            </div>
+          </article>
+          <article class="rol-item">
+            <span class="punto punto-cian"></span>
+            <div>
+              <h3>Miembro</h3>
+              <p>Consulta el tablero y actualiza sus tareas asignadas</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ======================= MI PERFIL ======================= -->
+    <section class="vista" id="vista-perfil" hidden>
+      <nav class="perfil-ruta" aria-label="Ruta de navegación">
+        <span>Mi cuenta</span>
+        <span class="sep">/</span>
+        <span class="actual">Perfil</span>
+      </nav>
+
+      <div class="page-head">
+        <div>
+          <h1>Mi perfil</h1>
+          <p class="page-sub">Consulta y actualiza tus datos básicos y la seguridad de tu cuenta.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-perfil-volver">Volver al panel</button>
+      </div>
+
+      <div class="perfil-grid">
+        <aside class="perfil-side">
+          <article class="perfil-card perfil-identidad">
+            <span class="perfil-avatar" id="perfil-avatar">·</span>
+            <p class="perfil-nombre" id="perfil-nombre">Mi perfil</p>
+            <p class="perfil-email" id="perfil-email">—</p>
+            <span class="perfil-badge">Miembro</span>
+
+            <nav class="perfil-tabs" aria-label="Secciones del perfil">
+              <button type="button" class="perfil-tab is-active" data-perfil-tab="datos">
+                Datos personales <span class="chev" aria-hidden="true">›</span>
+              </button>
+              <button type="button" class="perfil-tab" data-perfil-tab="seguridad">
+                Seguridad de la cuenta <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </nav>
+          </article>
+
+          <article class="perfil-card perfil-proteccion">
+            <h2>Tu información, protegida</h2>
+            <p>No compartas tu contraseña con nadie. Usa una clave distinta a la de otras aplicaciones.</p>
+          </article>
+        </aside>
+
+        <div class="perfil-main">
+          <section class="perfil-card" id="panel-datos">
+            <header class="perfil-card-head">
+              <span class="perfil-ico perfil-ico-azul" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M4.5 20c0-3.6 3.3-6.2 7.5-6.2s7.5 2.6 7.5 6.2"
+                        fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div>
+                <h2>Datos personales</h2>
+                <p>Mantén actualizada la información de tu cuenta.</p>
+              </div>
+            </header>
+
+            <form id="form-perfil" class="form" novalidate>
+              <label for="pf-nombre">Nombre completo</label>
+              <input id="pf-nombre" type="text" maxlength="120" required>
+
+              <label for="pf-email">Correo electrónico</label>
+              <input id="pf-email" type="email" required>
+              <p class="hint">El correo se muestra como referencia de tu cuenta.</p>
+
+              <p id="pf-error" class="error" role="alert" hidden></p>
+              <p id="pf-ok" class="ok" role="status" hidden></p>
+
+              <div class="perfil-acciones">
+                <button type="button" class="btn btn-ghost" id="btn-perfil-cancelar">Cancelar</button>
+                <button type="submit" class="btn btn-primary" id="pf-guardar">Guardar cambios</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="perfil-card" id="panel-seguridad">
+            <header class="perfil-card-head">
+              <span class="perfil-ico perfil-ico-verde" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="5" y="10" width="14" height="10" rx="2.6" fill="none"
+                        stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M8.2 10V7.8a3.8 3.8 0 0 1 7.6 0V10" fill="none"
+                        stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <circle cx="12" cy="15" r="1.4" fill="currentColor"/>
+                </svg>
+              </span>
+              <div>
+                <h2>Cambiar contraseña</h2>
+                <p>Completa estos campos solo si deseas cambiar tu contraseña.</p>
+              </div>
+            </header>
+
+            <form id="form-password" class="form" novalidate>
+              <label for="pw-actual">Contraseña actual</label>
+              <div class="input-icon">
+                <input id="pw-actual" type="password" autocomplete="current-password"
+                       placeholder="Ingresa tu contraseña actual" required>
+                <button type="button" class="toggle-pass" data-toggle="pw-actual" aria-label="Mostrar contraseña">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"
+                          fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.7"
+                          stroke-linecap="round" class="ojo-slash"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label for="pw-nueva">Nueva contraseña</label>
+                  <div class="input-icon">
+                    <input id="pw-nueva" type="password" autocomplete="new-password"
+                           minlength="8" placeholder="Ingresa una nueva contraseña" required>
+                    <button type="button" class="toggle-pass" data-toggle="pw-nueva" aria-label="Mostrar contraseña">
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"
+                              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" class="ojo-slash"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label for="pw-confirmar">Confirmar nueva contraseña</label>
+                  <div class="input-icon">
+                    <input id="pw-confirmar" type="password" autocomplete="new-password"
+                           minlength="8" placeholder="Repite la nueva contraseña" required>
+                    <button type="button" class="toggle-pass" data-toggle="pw-confirmar" aria-label="Mostrar contraseña">
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"
+                              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" class="ojo-slash"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <p id="pw-error" class="error" role="alert" hidden></p>
+              <p id="pw-ok" class="ok" role="status" hidden></p>
+
+              <div class="perfil-acciones">
+                <p class="hint">Los cambios se aplican al guardar.</p>
+                <button type="submit" class="btn btn-primary" id="pw-guardar">Actualizar contraseña</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal crear / editar tarea -->
+  <dialog id="dlg-tarea" class="dialog">
+    <form id="form-tarea" class="form" novalidate>
+      <h2 id="dlg-tarea-titulo">Nueva tarea</h2>
+
+      <label for="t-titulo">Título</label>
+      <input id="t-titulo" type="text" maxlength="200" placeholder="¿Qué tienes que hacer?" required>
+
+      <label for="t-descripcion">Descripción</label>
+      <textarea id="t-descripcion" rows="3" maxlength="5000" placeholder="Detalles opcionales"></textarea>
+
+      <div class="grid-2">
+        <div>
+          <label for="t-prioridad">Prioridad</label>
+          <select id="t-prioridad"></select>
+        </div>
+        <div>
+          <label for="t-estado">Estado</label>
+          <select id="t-estado"></select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="t-categoria">Categoría</label>
+          <select id="t-categoria">
+            <option value="">Sin categoría</option>
+          </select>
+        </div>
+        <div>
+          <label for="t-fecha">Fecha límite</label>
+          <input id="t-fecha" type="datetime-local">
+        </div>
+      </div>
+
+      <label for="tarea-proyecto">Proyecto</label>
+      <select id="tarea-proyecto">
+        <option value="">Sin proyecto</option>
+      </select>
+
+      <p id="t-error" class="error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close="dlg-tarea">Cancelar</button>
+        <button type="submit" id="t-guardar" class="btn btn-primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Ayuda IA -->
+  <dialog id="dlg-ia" class="dialog dialog-ia">
+    <header class="ia-head">
+      <h2 class="ia-title">
+        <svg class="ia-spark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="iaSparkGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22D3EE"/>
+              <stop offset="100%" stop-color="#2563EB"/>
+            </linearGradient>
+          </defs>
+          <path d="M11 2.2l1.85 5.15L18 9.2l-5.15 1.85L11 16.2 9.15 11.05 4 9.2l5.15-1.85z"
+                fill="url(#iaSparkGrad)"/>
+          <path d="M18.4 14.2l.75 2.05 2.05.75-2.05.75-.75 2.05-.75-2.05-2.05-.75 2.05-.75z"
+                fill="url(#iaSparkGrad)" opacity=".85"/>
+        </svg>
+        Ayuda IA
+      </h2>
+      <button type="button" class="ia-close" data-close="dlg-ia" aria-label="Cerrar Ayuda IA">&#215;</button>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-ia-tab="analizar" role="tab" aria-selected="true">
+        Analizar tarea
+      </button>
+      <button type="button" class="tab" data-ia-tab="subtareas" role="tab" aria-selected="false">
+        Sugerir subtareas
+      </button>
+      <button type="button" class="tab" data-ia-tab="reorganizar" role="tab" aria-selected="false">
+        Reorganizar mi día
+      </button>
+    </div>
+
+    <section class="ia-panel" id="panel-analizar">
+      <div class="ia-field">
+        <label for="ia-titulo">Título de la tarea</label>
+        <input id="ia-titulo" type="text" maxlength="200" placeholder="Ej: Preparar examen de cálculo">
+      </div>
+
+      <div class="ia-field">
+        <label for="ia-descripcion">Descripción</label>
+        <textarea id="ia-descripcion" rows="3" maxlength="5000"
+                  placeholder="Detalles, entregables, contexto…"></textarea>
+      </div>
+
+      <div class="ia-row">
+        <div class="ia-field">
+          <label for="ia-fecha">Fecha de vencimiento</label>
+          <input id="ia-fecha" type="datetime-local" class="ia-date">
+        </div>
+        <button type="button" id="btn-analizar" class="btn ia-cta">
+          <svg class="ia-cta-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 2.2l1.85 5.15L18 9.2l-5.15 1.85L11 16.2 9.15 11.05 4 9.2l5.15-1.85z"
+                  fill="#FFFFFF"/>
+          </svg>
+          Analizar con IA
+        </button>
+      </div>
+
+      <div id="ia-res-analizar" class="ia-result" hidden></div>
+    </section>
+
+    <section class="ia-panel" id="panel-subtareas" hidden>
+      <div class="ia-field">
+        <label for="ia-sub-titulo">Título de la tarea</label>
+        <input id="ia-sub-titulo" type="text" maxlength="200" placeholder="Ej: Proyecto final de programación">
+      </div>
+
+      <div class="ia-field">
+        <label for="ia-sub-descripcion">Descripción</label>
+        <textarea id="ia-sub-descripcion" rows="3" maxlength="5000"
+                  placeholder="Qué incluye la tarea…"></textarea>
+      </div>
+
+      <button type="button" id="btn-subtareas" class="btn ia-cta">
+        <svg class="ia-cta-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 2.2l1.85 5.15L18 9.2l-5.15 1.85L11 16.2 9.15 11.05 4 9.2l5.15-1.85z"
+                fill="#FFFFFF"/>
+        </svg>
+        Sugerir subtareas
+      </button>
+
+      <div id="ia-res-subtareas" class="ia-result" hidden></div>
+
+      <button type="button" id="btn-crear-subtareas" class="btn btn-accent" hidden>
+        Crear cada una como tarea
+      </button>
+    </section>
+
+    <section class="ia-panel" id="panel-reorganizar" hidden>
+      <p class="ia-note">Ordena tus tareas actuales por urgencia y prioridad (no modifica nada).</p>
+      <button type="button" id="btn-reorganizar" class="btn ia-cta">
+        <svg class="ia-cta-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 2.2l1.85 5.15L18 9.2l-5.15 1.85L11 16.2 9.15 11.05 4 9.2l5.15-1.85z"
+                fill="#FFFFFF"/>
+        </svg>
+        Reorganizar mi día
+      </button>
+      <div id="ia-res-reorganizar" class="ia-result" hidden></div>
+    </section>
+
+    <footer class="ia-foot">
+      <button type="button" class="btn ia-foot-btn" data-close="dlg-ia">Cerrar</button>
+    </footer>
+  </dialog>
+
+  <!-- Modal nuevo proyecto -->
+  <dialog id="dlg-proyecto" class="dialog">
+    <form id="form-proyecto" class="form" novalidate>
+      <h2 id="dlg-proyecto-titulo">Nuevo proyecto</h2>
+
+      <label for="p-nombre">Nombre</label>
+      <input id="p-nombre" type="text" maxlength="120" placeholder="Ej: Proyecto final" required>
+
+      <label for="p-descripcion">Descripción</label>
+      <textarea id="p-descripcion" rows="3" maxlength="2000" placeholder="¿De qué trata el proyecto?"></textarea>
+
+      <label for="p-color">Color</label>
+      <input id="p-color" type="color" value="#2563EB">
+
+      <p id="p-error" class="error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close="dlg-proyecto">Cancelar</button>
+        <button type="submit" id="p-guardar" class="btn btn-primary">Crear proyecto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal añadir miembro -->
+  <dialog id="dlg-miembro" class="dialog">
+    <form id="form-miembro" class="form" novalidate>
+      <h2>Añadir miembro</h2>
+      <p class="hint">Crea una cuenta nueva; aparecerá en la lista de miembros.</p>
+
+      <label for="m-nombre">Nombre</label>
+      <input id="m-nombre" type="text" maxlength="120" placeholder="Nombre del miembro" required>
+
+      <label for="m-email">Email</label>
+      <input id="m-email" type="email" placeholder="miembro@correo.com" required>
+
+      <label for="m-password">Contraseña (mínimo 8 caracteres)</label>
+      <input id="m-password" type="password" minlength="8" placeholder="••••••••" required>
+
+      <p id="m-error" class="error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close="dlg-miembro">Cancelar</button>
+        <button type="submit" id="m-guardar" class="btn btn-primary">Añadir miembro</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+  <script>
+    (function () {
+      /* Fecha del encabezado: "Viernes, 21 de noviembre" */
+      var dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+      var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio",
+                   "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      var hoy = new Date();
+      var destino = document.getElementById("fecha-hoy");
+      if (destino) {
+        destino.textContent = dias[hoy.getDay()].charAt(0).toUpperCase() + dias[hoy.getDay()].slice(1)
+          + ", " + hoy.getDate() + " de " + meses[hoy.getMonth()];
+      }
+    })();
+  </script>
+</body>
+</html>

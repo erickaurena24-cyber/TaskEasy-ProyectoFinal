@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskEasy — Organiza tus tareas con ayuda de IA</title>
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute(
+          "data-theme",
+          localStorage.getItem("taskeasy_theme") === "dark" ? "dark" : "light"
+        );
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/landing.css">
+</head>
+<body class="landing-body">
+  <header class="lp-header">
+    <div class="lp-header-inner">
+      <a class="lp-brand" href="/landing.html">
+        <span class="lp-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 12.5l4.5 4.5L19 7.2" fill="none" stroke="currentColor" stroke-width="3.2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="lp-brand-name">TaskEasy</span>
+      </a>
+
+      <nav class="lp-nav" aria-label="Secciones">
+        <a href="#funciones">Producto</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#tecnologias">Ayuda</a>
+      </nav>
+
+  <button type="button" class="lp-tema-toggle" data-tema-toggle
+          aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
+    <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <svg class="ico-luna" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+      <a class="lp-btn lp-btn-ghost lp-btn-sm" href="/login.html">Iniciar sesión</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= HERO ======================= -->
+    <section class="lp-hero">
+      <span class="lp-pill"><i class="lp-dot"></i> Asistente IA para tus tareas</span>
+
+      <h1 class="lp-title">
+        Organiza tus tareas con<br>
+        <span class="lp-gradient-text">ayuda de IA</span>
+      </h1>
+
+      <p class="lp-lead">
+        TaskEasy reúne tus pendientes, proyectos y equipo en un solo lugar.<br>
+        Deja que la IA priorice lo importante y cumple cada plazo sin esfuerzo.
+      </p>
+
+      <a class="lp-btn lp-btn-primary lp-btn-lg" href="/login.html">
+        Comenzamos
+        <span class="lp-arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="lp-mini">Tu espacio está listo en menos de 2 minutos</p>
+
+      <!-- Maqueta del dashboard (puro HTML/CSS) -->
+      <div class="lp-mockup" role="img" aria-label="Vista previa del panel de TaskEasy">
+        <div class="lp-app">
+          <aside class="lp-app-side">
+            <div class="lp-app-brand">
+              <span class="lp-logo lp-logo-sm" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12.5l4.5 4.5L19 7.2" fill="none" stroke="currentColor" stroke-width="3.2"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              TaskEasy
+            </div>
+            <p class="lp-app-label">General</p>
+            <span class="lp-app-item"><i class="lp-dot-ico"></i>Mi tablero</span>
+            <span class="lp-app-item is-active"><i class="lp-dot-ico"></i>Mis tareas</span>
+            <span class="lp-app-item"><i class="lp-dot-ico"></i>Proyectos</span>
+            <span class="lp-app-item"><i class="lp-dot-ico"></i>Equipo</span>
+            <p class="lp-app-label">Organización</p>
+            <span class="lp-app-item"><i class="lp-dot-ico"></i>Calendario</span>
+            <span class="lp-app-item"><i class="lp-dot-ico"></i>Informes</span>
+            <span class="lp-app-cta">+ Crear tarea</span>
+          </aside>
+
+          <div class="lp-app-main">
+            <div class="lp-app-top">
+              <div>
+                <p class="lp-app-title">Mis tareas</p>
+                <p class="lp-app-sub">Buenos días, Ana · semana del 24 de noviembre</p>
+              </div>
+              <span class="lp-app-chip">Asistente IA</span>
+            </div>
+
+            <div class="lp-app-stats">
+              <div class="lp-app-stat lp-stat-azul"><b>12</b><span>Total</span></div>
+              <div class="lp-app-stat lp-stat-ambar"><b>5</b><span>Pendientes</span></div>
+              <div class="lp-app-stat lp-stat-cian"><b>3</b><span>En proceso</span></div>
+              <div class="lp-app-stat lp-stat-verde"><b>4</b><span>Completadas</span></div>
+            </div>
+
+            <div class="lp-app-tabs">
+              <span class="is-active">Todas</span><span>Hoy</span><span>Próximas</span><span>Completadas</span>
+            </div>
+
+            <div class="lp-app-rows">
+              <div class="lp-row lp-row-alta">
+                <i class="lp-row-check"></i>
+                <div class="lp-row-body">
+                  <p class="lp-row-title">Preparar examen de cálculo integral</p>
+                  <p class="lp-row-meta"><b class="lp-tag lp-tag-alta">Alta</b><b class="lp-tag lp-tag-pend">Pendiente</b><span>Hoy, 18:00</span></p>
+                </div>
+                <i class="lp-row-dots"></i>
+              </div>
+              <div class="lp-row lp-row-alta">
+                <i class="lp-row-check"></i>
+                <div class="lp-row-body">
+                  <p class="lp-row-title">Proyecto final — TaskEasy</p>
+                  <p class="lp-row-meta"><b class="lp-tag lp-tag-alta">Alta</b><b class="lp-tag lp-tag-proc">En proceso</b><span>25 nov</span></p>
+                </div>
+                <i class="lp-row-dots"></i>
+              </div>
+              <div class="lp-row lp-row-media">
+                <i class="lp-row-check"></i>
+                <div class="lp-row-body">
+                  <p class="lp-row-title">Reunión de avance del sprint</p>
+                  <p class="lp-row-meta"><b class="lp-tag lp-tag-media">Media</b><b class="lp-tag lp-tag-pend">Pendiente</b><span>22 nov</span></p>
+                </div>
+                <i class="lp-row-dots"></i>
+              </div>
+              <div class="lp-row lp-row-baja">
+                <i class="lp-row-check"></i>
+                <div class="lp-row-body">
+                  <p class="lp-row-title">Actualizar diagrama de base de datos</p>
+                  <p class="lp-row-meta"><b class="lp-tag lp-tag-baja">Baja</b><b class="lp-tag lp-tag-done">Completada</b><span>20 nov</span></p>
+                </div>
+                <i class="lp-row-dots"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lp-float lp-float-ia">
+          <span class="lp-float-ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 2.2l1.85 5.15L18 9.2l-5.15 1.85L11 16.2 9.15 11.05 4 9.2l5.15-1.85z" fill="currentColor"/>
+            </svg>
+          </span>
+          <div>
+            <p class="lp-float-title">IA priorizó tu día</p>
+            <p class="lp-float-text">Empieza por Cálculo integral</p>
+          </div>
+        </div>
+
+        <div class="lp-float lp-float-ok">
+          <span class="lp-float-ico lp-float-ico-verde">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.2" fill="none" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <p class="lp-float-title">Tarea completada</p>
+            <p class="lp-float-text">Diagrama de BD · 20 nov</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TECNOLOGÍAS ======================= -->
+    <section class="lp-tech" id="tecnologias">
+      <p class="lp-kicker">Construido con</p>
+      <ul class="lp-tech-list">
+        <li><i class="lp-tech-dot lp-dot-indigo"></i>FastAPI</li>
+        <li><i class="lp-tech-dot lp-dot-azul"></i>PostgreSQL</li>
+        <li><i class="lp-tech-dot lp-dot-verde"></i>nginx</li>
+        <li><i class="lp-tech-dot lp-dot-cian"></i>Docker</li>
+        <li><i class="lp-tech-dot lp-dot-ambar"></i>JWT</li>
+      </ul>
+    </section>
+
+    <!-- ======================= FUNCIONES ======================= -->
+    <section class="lp-section" id="funciones">
+      <p class="lp-kicker">Funciones</p>
+      <h2 class="lp-h2">Todo lo que necesitas, en un solo lugar</h2>
+      <p class="lp-section-sub">
+        Menos caos y más resultados: la IA se encarga de lo repetitivo y tú de avanzar.
+      </p>
+
+      <div class="lp-grid-funciones">
+        <article class="lp-card lp-card-ia">
+          <div class="lp-card-head">
+            <span class="lp-card-ico lp-ico-grad">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 2.2l1.85 5.15L18 9.2l-5.15 1.85L11 16.2 9.15 11.05 4 9.2l5.15-1.85z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="lp-badge">IA Beta</span>
+          </div>
+          <h3>Un asistente que ordena tu semana</h3>
+          <p class="lp-card-text">
+            Analiza fechas, carga de trabajo y prioridades para decirte qué hacer primero.
+            También sugiere subtareas y estima cuánto tardarás.
+          </p>
+          <ul class="lp-checks">
+            <li>Sugerencias en segundos</li>
+            <li>Plan diario automático</li>
+            <li>Aprende de tu ritmo</li>
+          </ul>
+
+          <a class="lp-link" href="#" data-feature-toggle aria-expanded="false" aria-controls="extra-ia">
+            Saber más <span class="lp-caret" aria-hidden="true">→</span>
+          </a>
+          <div class="feature-extra" id="extra-ia" hidden>
+            Nuestro modelo de lenguaje analiza el contexto de tus tareas para sugerir
+            prioridades y desglosar proyectos complejos en pasos accionables en segundos.
+          </div>
+
+          <div class="lp-chat" aria-hidden="true">
+            <div class="lp-chat-head"><span class="lp-chat-dot"></span>Asistente IA</div>
+            <div class="lp-chat-msg">Dividí tu proyecto en 3 subtareas y las ordené por fecha.</div>
+            <div class="lp-chat-chip">Prioridad ajustada</div>
+            <div class="lp-chat-input">Escribe una tarea…</div>
+          </div>
+        </article>
+
+        <article class="lp-card lp-card-micro">
+          <div class="lp-card-head">
+            <span class="lp-card-ico lp-ico-morado">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <rect x="4" y="14" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="8" cy="7" r="1.2" fill="currentColor"/>
+                <circle cx="8" cy="17" r="1.2" fill="currentColor"/>
+              </svg>
+            </span>
+          </div>
+          <h3>Microservicios rápidos</h3>
+          <p class="lp-card-text">
+            Usuarios, tareas, organización e IA escriben su propio estado, cada uno con su base de datos.
+          </p>
+          <a class="lp-link" href="#" data-feature-toggle aria-expanded="false" aria-controls="extra-micro">
+            Saber más <span class="lp-caret" aria-hidden="true">→</span>
+          </a>
+          <div class="feature-extra" id="extra-micro" hidden>
+            Cada servicio (Usuarios, Tareas, Organización e IA) opera de forma independiente
+            con su propia base de datos, garantizando tolerancia a fallos y escalabilidad.
+          </div>
+        </article>
+
+        <article class="lp-card lp-card-equipo">
+          <div class="lp-card-head">
+            <span class="lp-card-ico lp-ico-cian">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="16.5" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M15 14.4c2.3.4 4 2.2 4 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <h3>Todo el equipo en sintonía</h3>
+          <p class="lp-card-text">
+            Roles, permisos y un tablero de cada proyecto, en tiempo real.
+          </p>
+          <a class="lp-link" href="#" data-feature-toggle aria-expanded="false" aria-controls="extra-equipo">
+            Saber más <span class="lp-caret" aria-hidden="true">→</span>
+          </a>
+          <div class="feature-extra" id="extra-equipo" hidden>
+            Gestiona proyectos compartidos, asigna tareas a diferentes miembros y visualiza
+            el progreso del equipo en tiempo real.
+          </div>
+        </article>
+
+        <article class="lp-card lp-card-sm lp-card-prio">
+          <div class="lp-card-head">
+            <span class="lp-card-ico lp-ico-ambar">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13 2.5L5.5 13.5H11l-1 8 7.5-11H12z" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <h3>Prioridad automática</h3>
+          <p class="lp-card-text">La IA ordena por fecha, esfuerzo e impacto.</p>
+          <a class="lp-link" href="#" data-feature-toggle aria-expanded="false" aria-controls="extra-prio">
+            Saber más <span class="lp-caret" aria-hidden="true">→</span>
+          </a>
+          <div class="feature-extra" id="extra-prio" hidden>
+            El sistema detecta automáticamente fechas límite próximas y palabras clave para
+            asignar prioridades altas sin que tengas que pensarlo.
+          </div>
+        </article>
+
+        <article class="lp-card lp-card-sm lp-card-rec">
+          <div class="lp-card-head">
+            <span class="lp-card-ico lp-ico-azul">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.2L5 16.2h14l-1.5-4V9A5.5 5.5 0 0 0 12 3.5z"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <h3>Recordatorios a tiempo</h3>
+          <p class="lp-card-text">Avisos antes de cada entrega, sin configurar nada.</p>
+          <a class="lp-link" href="#" data-feature-toggle aria-expanded="false" aria-controls="extra-rec">
+            Saber más <span class="lp-caret" aria-hidden="true">→</span>
+          </a>
+          <div class="feature-extra" id="extra-rec" hidden>
+            Recibe alertas visuales sobre las tareas que están por vencer, para que nunca
+            se te pase una entrega.
+          </div>
+        </article>
+
+        <article class="lp-card lp-card-sm lp-card-rep">
+          <div class="lp-card-head">
+            <span class="lp-card-ico lp-ico-verde">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19V5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M7.5 15.5l4-4 3 2.5 4.5-5" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <h3>Reportes claros</h3>
+          <p class="lp-card-text">El avance del equipo en un tablero simple.</p>
+          <a class="lp-link" href="#" data-feature-toggle aria-expanded="false" aria-controls="extra-rep">
+            Saber más <span class="lp-caret" aria-hidden="true">→</span>
+          </a>
+          <div class="feature-extra" id="extra-rep" hidden>
+            Visualiza métricas de tu rendimiento: tareas completadas, pendientes y gráficos
+            de avance directamente en tu panel.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================= CÓMO FUNCIONA ======================= -->
+    <section class="lp-section lp-steps" id="como-funciona">
+      <p class="lp-kicker">Cómo funciona</p>
+      <h2 class="lp-h2">Tres pasos y tu semana queda resuelta</h2>
+
+      <ol class="lp-steps-list">
+        <li>
+          <span class="lp-step-num">1</span>
+          <h3>Crea tu cuenta</h3>
+          <p>Regístrate con tu correo en menos de un minuto y entra a tu panel.</p>
+        </li>
+        <li>
+          <span class="lp-step-num">2</span>
+          <h3>Organiza con IA</h3>
+          <p>Escribe tus tareas; la IA prioriza pendientes, subtareas y horarios.</p>
+        </li>
+        <li>
+          <span class="lp-step-num">3</span>
+          <h3>Cumple y avanza</h3>
+          <p>Sigue el avance de cada proyecto y entrega todo a tiempo.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ======================= CTA FINAL ======================= -->
+    <section class="lp-cta">
+      <h2>Empieza hoy a organizar tu día</h2>
+      <p>Entra a tu panel en un clic y deja que la IA priorice tu semana por ti.</p>
+      <a class="lp-btn lp-btn-light" href="/login.html">
+        Comenzamos
+        <span class="lp-arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="lp-mini lp-mini-light">Sin coste para estudiantes · Sin tarjeta de crédito</p>
+    </section>
+  </main>
+
+  <footer class="lp-footer-simple">
+    <p>© 2026 TaskEasy. Creado por Ericka Ureña y Juan Rodríguez.</p>
+  </footer>
+
+  <script src="/app.js" defer></script>
+  <script>
+    /* "Saber más" -> despliega el detalle de cada tarjeta de Funciones */
+    (function () {
+      var TEXTO_MAS = 'Saber más <span class="lp-caret" aria-hidden="true">→</span>';
+      var TEXTO_MENOS = 'Saber menos <span class="lp-caret" aria-hidden="true">↑</span>';
+
+      document.querySelectorAll("[data-feature-toggle]").forEach(function (enlace) {
+        var extra = document.getElementById(enlace.getAttribute("aria-controls"));
+        if (!extra) return;
+
+        enlace.addEventListener("click", function (evento) {
+          evento.preventDefault();
+          var abierto = !extra.hidden;
+          extra.hidden = abierto;
+          enlace.setAttribute("aria-expanded", String(!abierto));
+          enlace.innerHTML = abierto ? TEXTO_MAS : TEXTO_MENOS;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

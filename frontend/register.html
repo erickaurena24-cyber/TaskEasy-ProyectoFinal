@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskEasy — Crear cuenta</title>
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute(
+          "data-theme",
+          localStorage.getItem("taskeasy_theme") === "dark" ? "dark" : "light"
+        );
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-body">
+  <button type="button" class="tema-toggle tema-toggle--flotante" data-tema-toggle
+          aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
+    <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <svg class="ico-luna" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <main class="auth-card">
+    <header class="auth-brand">
+      <img class="auth-logo" src="/imagenes/logoprincipal.png" alt="">
+      <h1 class="auth-title">TaskEasy</h1>
+    </header>
+    <p class="auth-subtitle">Gestiona tus tareas con facilidad</p>
+
+    <nav class="auth-switch" aria-label="Elegir pantalla">
+      <a class="auth-tab" href="/login.html">Iniciar sesión</a>
+      <a class="auth-tab is-active" href="/register.html" aria-current="page">Crear cuenta</a>
+    </nav>
+
+    <form id="form-registro" class="form" novalidate>
+      <input id="reg-nombre" name="nombre" type="text" autocomplete="name"
+             placeholder="Nombre" aria-label="Nombre" minlength="1" maxlength="120" required autofocus>
+
+      <input id="reg-email" name="email" type="email" autocomplete="email"
+             placeholder="Correo electrónico" aria-label="Correo electrónico" required>
+
+      <div class="input-icon">
+        <input id="reg-password" name="password" type="password" autocomplete="new-password"
+               placeholder="Contraseña" aria-label="Contraseña" minlength="8" required>
+        <button type="button" class="toggle-pass" data-toggle="reg-password"
+                aria-label="Mostrar contraseña" aria-controls="reg-password">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" class="ojo-slash"/>
+          </svg>
+        </button>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
+      <p id="register-error" class="error" role="alert" hidden></p>
+      <p id="register-ok" class="ok" role="status" hidden></p>
+    </form>
+  </main>
+
+  <script src="/app.js" defer></script>
+  <script>
+    document.querySelectorAll(".toggle-pass").forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        var campo = document.getElementById(boton.dataset.toggle);
+        var oculto = campo.type === "password";
+        campo.type = oculto ? "text" : "password";
+        boton.classList.toggle("is-visible", oculto);
+        boton.setAttribute("aria-label", oculto ? "Ocultar contraseña" : "Mostrar contraseña");
+      });
+    });
+  </script>
+</body>
+</html>

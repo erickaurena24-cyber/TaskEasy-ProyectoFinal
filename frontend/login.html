@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskEasy — Iniciar sesión</title>
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute(
+          "data-theme",
+          localStorage.getItem("taskeasy_theme") === "dark" ? "dark" : "light"
+        );
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-body">
+  <button type="button" class="tema-toggle tema-toggle--flotante" data-tema-toggle
+          aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
+    <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <svg class="ico-luna" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <main class="auth-card">
+    <header class="auth-brand">
+      <img class="auth-logo" src="/imagenes/logoprincipal.png" alt="">
+      <h1 class="auth-title">TaskEasy</h1>
+    </header>
+    <p class="auth-subtitle">Organiza tus tareas de forma sencilla</p>
+
+    <nav class="auth-switch" aria-label="Elegir pantalla">
+      <a class="auth-tab is-active" href="/login.html" aria-current="page">Iniciar sesión</a>
+      <a class="auth-tab" href="/register.html">Crear cuenta</a>
+    </nav>
+
+    <form id="form-login" class="form" novalidate>
+      <label for="login-email">Correo electrónico</label>
+      <input id="login-email" name="email" type="email" autocomplete="email"
+             placeholder="ejemplo@correo.com" required autofocus>
+
+      <label for="login-password">Contraseña</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password"
+             placeholder="••••••••" minlength="8" required>
+
+      <button type="submit" class="btn btn-primary btn-gradient btn-block">Entrar</button>
+      <p id="login-error" class="error" role="alert" hidden></p>
+    </form>
+
+    <p class="auth-demo">Demo: <strong>demo@taskeasy.local</strong> · <strong>demo1234</strong></p>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
